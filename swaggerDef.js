@@ -8,5 +8,10 @@ module.exports = {
     tags: [
         { name: 'Courses', description: 'Gestion des cours' },
         { name: 'Students', description: 'Gestion des étudiants' },
+        {
+            name: 'Enrollments',
+            description:
+                'Gestion des inscriptions entre étudiants et les cours',
+        },
     ],
 }

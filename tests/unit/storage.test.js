@@ -5,6 +5,7 @@ beforeEach(() => {
     storage.seed()
 })
 
+// test courses
 test('should allow duplicate course title', () => {
     const result1 = storage.create('courses', {
         id: '1',
@@ -20,6 +21,7 @@ test('should allow duplicate course title', () => {
     expect(result2.title).toBe('Math')
 })
 
+//test students
 test('should list seeded students', () => {
     const students = storage.list('students')
     expect(students.length).toBe(3)
@@ -49,6 +51,7 @@ test('should delete a student', () => {
     expect(result).toBe(true)
 })
 
+// test student et cours
 test('should allow more than 3 students in a course', () => {
     const students = storage.list('students')
     const course = storage.list('courses')[0]

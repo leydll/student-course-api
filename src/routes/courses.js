@@ -15,6 +15,32 @@ router.get('/:id', getCourse)
 router.post('/', createCourse)
 router.delete('/:id', deleteCourse)
 
+/**
+ * @swagger
+ * /courses/{courseId}/students/{studentId}:
+ *   post:
+ *     summary: Inscrire un étudiant à un cours
+ *     tags:
+ *       - Enrollments
+ *     parameters:
+ *       - name: courseId
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID du cours
+ *       - name: studentId
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID de l'étudiant
+ *     responses:
+ *       201:
+ *         description: Inscription réussie
+ *       400:
+ *         description: Erreur (cours/étudiant non trouvé, déjà inscrit, cours plein)
+ */
 router.post('/:courseId/students/:studentId', (req, res) => {
     const result = require('../services/storage').enroll(
         req.params.studentId,
@@ -24,6 +50,32 @@ router.post('/:courseId/students/:studentId', (req, res) => {
     return res.status(201).json({ success: true })
 })
 
+/**
+ * @swagger
+ * /courses/{courseId}/students/{studentId}:
+ *   delete:
+ *     summary: Désinscrire un étudiant d'un cours
+ *     tags:
+ *       - Enrollments
+ *     parameters:
+ *       - name: courseId
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID du cours
+ *       - name: studentId
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID de l'étudiant
+ *     responses:
+ *       204:
+ *         description: Désinscription réussie
+ *       404:
+ *         description: Inscription non trouvée
+ */
 router.delete('/:courseId/students/:studentId', (req, res) => {
     const result = require('../services/storage').unenroll(
         req.params.studentId,

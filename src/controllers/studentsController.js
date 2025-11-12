@@ -4,7 +4,7 @@ const s = require('../services/storage')
  * @swagger
  * /students:
  *   get:
- *     summary: Liste des cours
+ *     summary: Liste des étudiants
  *     tags:
  *       - Students
  *     parameters:

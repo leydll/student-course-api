@@ -13,12 +13,11 @@ const swaggerDefinition = require('../swaggerDef')
 
 const options = {
     swaggerDefinition,
-    apis: ['./src/controllers/*.js'], // Chemin vers les fichiers avec les commentaires JSDoc
+    apis: ['./src/controllers/*.js', './src/routes/*.js'], // Chemin vers les fichiers avec les commentaires JSDoc
 }
 
 const swaggerSpec = swaggerJSDoc(options)
 // app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(z))
-
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
 const storage = require('./services/storage')
